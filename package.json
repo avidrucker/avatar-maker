@@ -11,16 +11,18 @@
     "build": "shadow-cljs release app",
     "test:watch": "shadow-cljs watch test",
     "test": "shadow-cljs compile test && node target/test.cjs",
-    "check": "npm run test && npm run build",
-    "preview": "npx http-server target/shadow/app -p 8080",
+    "check": "pnpm test && pnpm build",
+    "preview": "pnpm dlx http-server target/shadow/app -p 8080",
     "shadow:watch": "shadow-cljs watch app",
     "shadow:release": "shadow-cljs release app"
   },
   "dependencies": {
     "react": "^18.3.0",
-    "react-dom": "^18.3.0"
+    "react-dom": "^18.3.0",
+    "scheduler": "^0.23.2"
   },
   "devDependencies": {
     "shadow-cljs": "^3.4.11"
-  }
+  },
+  "packageManager": "pnpm@12.30.1"
 }

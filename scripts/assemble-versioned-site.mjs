@@ -2,6 +2,7 @@ import {mkdtemp, rm, mkdir, cp, writeFile, readdir, lstat} from "node:fs/promise
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {execFile} from "node:child_process";
+import {existsSync} from "node:fs";
 import {promisify} from "node:util";
 
 const execFileAsync = promisify(execFile);
@@ -160,8 +161,14 @@ async function rebuildRunFromSource(headSha) {
   try {
     await run("git", ["fetch", "--no-tags", "--depth", "1", "origin", headSha]);
     await run("git", ["worktree", "add", "--detach", worktreeDir, headSha]);
-    await run("npm", ["ci"], worktreeDir);
-    await run("npm", ["run", "build"], worktreeDir);
+    // Commits from before the pnpm migration only have package-lock.json.
+    if (existsSync(join(worktreeDir, "pnpm-lock.yaml"))) {
+      await run("pnpm", ["install", "--frozen-lockfile"], worktreeDir);
+      await run("pnpm", ["build"], worktreeDir);
+    } else {
+      await run("npm", ["ci"], worktreeDir);
+      await run("npm", ["run", "build"], worktreeDir);
+    }
     return {tmpBase, buildDir: join(worktreeDir, "public")};
   } catch {
     try {

@@ -14,27 +14,27 @@ work survives reloads, and the app is installable as a PWA.
 
 ## Requirements
 
-- Node.js 20+
+- Node.js 20+ and pnpm (`corepack enable pnpm`)
 - A JDK (21 recommended — matches CI) for shadow-cljs
 
 ## Setup
 
 ```sh
-npm ci
+pnpm install
 ```
 
 ## Common tasks
 
-| Command              | What it does                                                  |
-| -------------------- | ------------------------------------------------------------- |
-| `npm run dev`        | shadow-cljs watch + dev server on http://localhost:8080       |
-| `npm run build`      | Release build into `public/js/`                               |
-| `npm run preview`    | Serve the release build from `target/shadow/app` on port 8080 |
-| `npm test`           | Compile and run the node-test build (`target/test.cjs`)       |
-| `npm run test:watch` | Recompile tests on change                                     |
-| `npm run check`      | `npm test && npm run build`                                   |
+| Command               | What it does                                                  |
+| --------------------- | ------------------------------------------------------------- |
+| `pnpm dev`            | shadow-cljs watch + dev server on http://localhost:8080       |
+| `pnpm build`          | Release build into `public/js/`                               |
+| `pnpm preview`        | Serve the release build from `target/shadow/app` on port 8080 |
+| `pnpm test`           | Compile and run the node-test build (`target/test.cjs`)       |
+| `pnpm test:watch`     | Recompile tests on change                                     |
+| `pnpm check`          | `pnpm test && pnpm build`                                     |
 
-`npm run dev` starts shadow-cljs in watch mode and serves `public/` at
+`pnpm dev` starts shadow-cljs in watch mode and serves `public/` at
 http://localhost:8080 (configured in `shadow-cljs.edn` under
 `:dev-http`). Hot reload is wired through `avatar.core/rerender`.
 
@@ -62,7 +62,7 @@ scripts/               CI helpers (versioned-site assembler)
 
 Pushes to `main` trigger `.github/workflows/pages.yml`, which:
 
-1. Builds the release with `npm run build`.
+1. Builds the release with `pnpm build`.
 2. Runs `scripts/assemble-versioned-site.mjs` to combine the current
    build with prior successful runs, exposing each as
    `/<run-number>/` and `/<sha7>/` aliases alongside the root.
